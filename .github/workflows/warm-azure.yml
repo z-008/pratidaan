@@ -1,8 +1,13 @@
-name: Keep Azure app warm
+# Archived Dec 2026: Azure free subscription ended; App Service is not hosted.
+# The repo is code-only for now. To restore warming, add back the schedule below
+# and ensure AZURE_WEBAPP_NAME is set in repo variables.
+#
+#   schedule:
+#   - cron: '*/8 * * * *'
+
+name: Keep Azure app warm (disabled)
 
 on:
-  schedule:
-  - cron: '*/8 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -14,13 +19,8 @@ concurrency:
 
 jobs:
   warm:
+    if: ${{ false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    env:
-      AZURE_WEBAPP_NAME: ${{ vars.AZURE_WEBAPP_NAME }}
     steps:
-    - name: Ping production site
-      run: |
-        : "${AZURE_WEBAPP_NAME:?Set repository variable AZURE_WEBAPP_NAME}"
-        curl --fail --silent --show-error --max-time 120 "https://${AZURE_WEBAPP_NAME}.azurewebsites.net/api/health" | tee health.json
-        curl --fail --silent --show-error --max-time 120 -o /dev/null "https://${AZURE_WEBAPP_NAME}.azurewebsites.net/"
+      - run: echo "Disabled — Azure subscription inactive."

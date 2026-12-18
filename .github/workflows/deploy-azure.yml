@@ -1,11 +1,8 @@
+# Push deploy paused Dec 2026 (Azure free subscription ended). Run workflow_dispatch
+# manually when App Service and OIDC are active again.
 name: Deploy Pratidaan to Azure
 
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - '**/*.md'
-      - 'docs/**'
   workflow_dispatch:
 
 permissions:
